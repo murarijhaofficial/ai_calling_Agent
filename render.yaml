@@ -1,0 +1,25 @@
+# Sample Blueprint; review the plan/cost before applying.
+services:
+  - type: web
+    name: voxa-voice-backend
+    runtime: node
+    buildCommand: npm ci
+    startCommand: npm run backend
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 24
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: APP_ORIGIN
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-live-1
+      - key: ENABLE_PHONE_CALLS
+        value: "false"
